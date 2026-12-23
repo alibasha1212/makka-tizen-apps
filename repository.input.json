@@ -1,42 +1,42 @@
 {
- "repository": {
-  "id": "io.github.alibasha1212.tizen",
-  "name": "مكة لخدمات الدش",
-  "maintainer": "مكة لخدمات الدش",
-  "description": "تطبيقات مكة لخدمات الدش لشاشات سامسونج: قنوات وأفلام ومسلسلات وقسم للقرآن.",
-  "homepage": "https://github.com/alibasha1212"
- },
- "providers": [
-  {
-   "id": "makka-iptv",
-   "category": "iptv",
-   "url": "alibasha1212/moka1212",
-   "displayName": "MAKKA IPTV",
-   "take": 1,
-   "source_url": "https://github.com/alibasha1212/moka1212",
-   "flags": [
-    "closed-source"
-   ]
+  "repository": {
+    "id": "io.github.alibasha1212.tizen",
+    "name": "مكة لخدمات الدش",
+    "maintainer": "مكة لخدمات الدش",
+    "description": "تطبيقات مكة لخدمات الدش لشاشات سامسونج: قنوات وأفلام ومسلسلات وقسم للقرآن.",
+    "homepage": "https://github.com/alibasha1212"
   },
-  {
-   "id": "makka-iptv-pro",
-   "category": "iptv",
-   "url": "alibasha1212/makka-iptv-pro-tizen",
-   "displayName": "Makka IPTV Pro",
-   "take": 1,
-   "flags": [
-    "closed-source"
-   ]
-  },
-  {
-   "id": "nova-v2-iptv",
-   "category": "iptv",
-   "url": "alibasha1212/nova-v2-iptv-tizen",
-   "displayName": "NOVA V2 IPTV",
-   "take": 1,
-   "flags": [
-    "closed-source"
-   ]
-  }
- ]
+  "providers": [
+    {
+      "id": "makka-iptv",
+      "category": "iptv",
+      "url": "alibasha1212/moka1212",
+      "displayName": "MAKKA IPTV",
+      "take": 1,
+      "source_url": "https://github.com/alibasha1212/moka1212",
+      "flags": [
+        "closed-source"
+      ]
+    },
+    {
+      "id": "makka-iptv-pro",
+      "category": "media",
+      "url": "alibasha1212/makka-iptv-pro-tizen",
+      "displayName": "Makka IPTV Pro",
+      "take": 1,
+      "flags": [
+        "closed-source"
+      ]
+    },
+    {
+      "id": "nova-v2-iptv",
+      "category": "iptv",
+      "url": "alibasha1212/nova-v2-iptv-tizen",
+      "displayName": "NOVA V2 IPTV",
+      "take": 1,
+      "flags": [
+        "closed-source"
+      ]
+    }
+  ]
 }
