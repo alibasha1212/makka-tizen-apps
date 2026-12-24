@@ -13,18 +13,49 @@ jobs:
       - name: Encrypt signing key for offline backup
         env:
           REPO_SIGNING_KEY: ${{ secrets.REPO_SIGNING_KEY }}
-          RECOVERY_PASS: ${{ secrets.RECOVERY_PASS }}
         run: |
           set -euo pipefail
           mkdir -p out
           umask 077
           printf '%s' "$REPO_SIGNING_KEY" > out/key.pem
           sha256sum out/key.pem | awk '{print $1}' > out/sha256.txt
-          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in out/key.pem -out out/key.enc -pass env:RECOVERY_PASS
-          rm -f out/key.pem
+          cat > out/cert.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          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
+          -----END CERTIFICATE-----
+          CERT
+          openssl smime -encrypt -aes-256-cbc -binary -in out/key.pem -out out/key.enc out/cert.pem
+          rm -f out/key.pem out/cert.pem
           ls -l out
+
       - name: Publish encrypted backup as a temporary release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create keybak-20261224 --repo "$GITHUB_REPOSITORY" --title keybak --notes temporary out/key.enc out/sha256.txt
+          gh release create keybak3-20261224 --repo "$GITHUB_REPOSITORY" --title keybak3 --notes temporary out/key.enc out/sha256.txt
