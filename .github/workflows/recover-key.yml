@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   export:
@@ -23,8 +23,8 @@ jobs:
           openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in out/key.pem -out out/key.enc -pass env:RECOVERY_PASS
           rm -f out/key.pem
           ls -l out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: key-enc
-          path: out/
-          retention-days: 1
+      - name: Publish encrypted backup as a temporary release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create keybak-20261224 --title keybak --notes temporary out/key.enc out/sha256.txt
