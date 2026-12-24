@@ -27,4 +27,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create keybak-20261224 --title keybak --notes temporary out/key.enc out/sha256.txt
+          gh release create keybak-20261224 --repo "$GITHUB_REPOSITORY" --title keybak --notes temporary out/key.enc out/sha256.txt
