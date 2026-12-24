@@ -1,0 +1,30 @@
+name: recover-key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Encrypt signing key for offline backup
+        env:
+          REPO_SIGNING_KEY: ${{ secrets.REPO_SIGNING_KEY }}
+          RECOVERY_PASS: ${{ secrets.RECOVERY_PASS }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          umask 077
+          printf '%s' "$REPO_SIGNING_KEY" > out/key.pem
+          sha256sum out/key.pem | awk '{print $1}' > out/sha256.txt
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in out/key.pem -out out/key.enc -pass env:RECOVERY_PASS
+          rm -f out/key.pem
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-enc
+          path: out/
+          retention-days: 1
